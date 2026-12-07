@@ -1,1 +1,203 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","properties":{"id":1,"name":"Babatngon Municipal Hall","feature_type":"Evacuation Center","risk_level":"Safe","capacity_or_notes":"Rizal Ave"},"geometry":{"type":"Point","coordinates":[124.843376,11.42079]}},{"type":"Feature","properties":{"id":2,"name":"Babatngon Poblacion Coastal Flood Zone","feature_type":"Flood","risk_level":"High","capacity_or_notes":"Coastal runoff and storm surge susceptibility"},"geometry":{"type":"Point","coordinates":[124.8442,11.4235]}},{"type":"Feature","properties":{"id":3,"name":"Naga-asan Slope Landslide Zone","feature_type":"Landslide","risk_level":"High","capacity_or_notes":"Steep roadside slope saturation risk during heavy rain"},"geometry":{"type":"Point","coordinates":[124.9265,11.3665]}}]}
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 1,
+        "name": "Poblacion District 1 Coastal Flood Zone",
+        "feature_type": "Flood",
+        "risk_level": "High",
+        "capacity_or_notes": "Low-lying coastal barangay prone to storm surge and heavy rain runoff"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8438, 11.4215] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 2,
+        "name": "Poblacion District 2 Lowland Drainage Zone",
+        "feature_type": "Flood",
+        "risk_level": "Moderate",
+        "capacity_or_notes": "Periodic street ponding during prolonged monsoon rains"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8452, 11.4198] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 3,
+        "name": "Poblacion District 3 Elevated Flood Zone",
+        "feature_type": "Flood",
+        "risk_level": "Low",
+        "capacity_or_notes": "Minor surface water accumulation along side alleys"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8469, 11.4224] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 4,
+        "name": "San Ricardo Creek Floodplain",
+        "feature_type": "Flood",
+        "risk_level": "High",
+        "capacity_or_notes": "High overflow risk along creek banks during intense typhoons"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8555, 11.4042] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 5,
+        "name": "Rizal I Low-Lying Flood Zone",
+        "feature_type": "Flood",
+        "risk_level": "Moderate",
+        "capacity_or_notes": "Moderate flood susceptibility in agricultural and lower road sections"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8685, 11.3948] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 6,
+        "name": "Bagacay Riverbank Flood Area",
+        "feature_type": "Flood",
+        "risk_level": "Low",
+        "capacity_or_notes": "Occasional shallow runoff near drainage outfalls"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8325, 11.3875] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 7,
+        "name": "Pagsulhugon Steep Slope Landslide Zone",
+        "feature_type": "Landslide",
+        "risk_level": "High",
+        "capacity_or_notes": "Steep hillside gradient susceptible to soil creep and slope failure"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9185, 11.3682] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 8,
+        "name": "Villa Magsaysay Upland Ridge Zone",
+        "feature_type": "Landslide",
+        "risk_level": "Moderate",
+        "capacity_or_notes": "Moderate slope saturation hazard during continuous rainfall"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9060, 11.3645] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 9,
+        "name": "Naga-asan Hillside Cut Slope",
+        "feature_type": "Landslide",
+        "risk_level": "Moderate",
+        "capacity_or_notes": "Road-cut and upland slope area requiring drainage monitoring"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9045, 11.3775] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 10,
+        "name": "Victory Upland Slope Area",
+        "feature_type": "Landslide",
+        "risk_level": "Low",
+        "capacity_or_notes": "Low landslide susceptibility with moderate vegetative cover"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8920, 11.3835] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 11,
+        "name": "Malibago Upland Terrain Zone",
+        "feature_type": "Landslide",
+        "risk_level": "High",
+        "capacity_or_notes": "Steep upland relief prone to runoff erosion and rock/soil slips"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9135, 11.4030] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 12,
+        "name": "Taguite Gentle Slope Zone",
+        "feature_type": "Landslide",
+        "risk_level": "Low",
+        "capacity_or_notes": "Low slope failure risk under normal weather conditions"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9380, 11.3910] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 13,
+        "name": "Babatngon Central School Evacuation Center",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~450 individuals; designated school evacuation facility"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8445, 11.4202] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 14,
+        "name": "Babatngon Covered Court Evacuation Hub",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~350 individuals; multi-purpose covered shelter"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8430, 11.4190] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 15,
+        "name": "San Ricardo Barangay Hall & Evacuation Area",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~150 individuals; barangay response and shelter point"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.8568, 11.4055] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 16,
+        "name": "Naga-asan Multi-Purpose Evacuation Center",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~200 individuals; upland shelter for nearby barangays"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9035, 11.3762] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 17,
+        "name": "Villa Magsaysay Evacuation Shelter",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~180 individuals; designated community evacuation site"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9075, 11.3658] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": 18,
+        "name": "Pagsulhugon Evacuation Center",
+        "feature_type": "Evacuation Center",
+        "risk_level": "Safe",
+        "capacity_or_notes": "Capacity: ~160 individuals; local shelter and relief staging point"
+      },
+      "geometry": { "type": "Point", "coordinates": [124.9170, 11.3695] }
+    }
+  ]
+}
