@@ -1,0 +1,4 @@
+id,name,feature_type,risk_level,latitude,longitude,capacity_or_notes
+1,Babatngon Municipal Hall,Evacuation Center,Safe,11.4207900,124.8433759,Rizal Ave,Babatngon; MDRRMO reference point
+2,Babatngon Poblacion Coastal Flood Zone,Flood,High,11.4235000,124.8442000,Coastal runoff and storm surge susceptibility
+3,Naga-asan Slope Landslide Zone,Landslide,High,11.3665000,124.9265000,Steep roadside slope saturation risk during heavy rain
