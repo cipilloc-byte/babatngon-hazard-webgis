@@ -27,12 +27,10 @@ const esriSatellite = L.tileLayer(
 
 // Add default Street basemap
 osmStreets.addTo(map);
-
 // 3. Primary Reference Point using Coordinate Variables (Module 6)
-const mdrrmoLat = 11.4235;
-const mdrrmoLng = 124.8475;
+const mdrrmoLat = 11.4229;
+const mdrrmoLng = 124.8448;
 const mdrrmoName = 'Babatngon MDRRMO Command Center';
-
 // Custom Purple Diamond Marker to match the sidebar Map Legend
 const mdrrmoDiamondIcon = L.divIcon({
   className: 'mdrrmo-diamond-wrapper',
