@@ -13,8 +13,101 @@
     crossorigin=""
   />
 
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=3" />
+  <!-- External Stylesheet + Embedded Layout Rules -->
+  <link rel="stylesheet" href="style.css?v=4" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-bottom: 3px solid #dc3545;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      gap: 12px;
+    }
+    .header-title-group h1 { font-size: 1.15rem; font-weight: 700; }
+    .header-title-group p { font-size: 0.8rem; color: #cbd5e1; margin-top: 2px; }
+    .header-badge span {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .app-main { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+    .sidebar {
+      width: 340px;
+      max-width: 38vw;
+      background-color: #ffffff;
+      border-right: 1px solid #cbd5e1;
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .sidebar-section { border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; }
+    .sidebar-section:last-child { border-bottom: none; padding-bottom: 0; }
+    .sidebar-section h2 { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+    .section-subtitle { font-size: 0.76rem; color: #64748b; margin-bottom: 10px; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .legend-item:last-child { margin-bottom: 0; }
+    .legend-symbol {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px #94a3b8;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .legend-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .legend-text strong { font-size: 0.8rem; color: #1e293b; }
+    .legend-text span { font-size: 0.72rem; color: #64748b; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .summary-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .summary-count { font-size: 1.2rem; font-weight: 800; line-height: 1.2; }
+    .summary-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.4px; color: #475569; margin-top: 2px; }
+    .summary-card.high .summary-count { color: #dc3545; }
+    .summary-card.moderate .summary-count { color: #fd7e14; }
+    .summary-card.low .summary-count { color: #198754; }
+    .summary-card.safe .summary-count { color: #0d6efd; }
+    .usage-list { padding-left: 18px; margin-top: 6px; font-size: 0.76rem; color: #475569; line-height: 1.45; }
+    .usage-list li { margin-bottom: 5px; }
+    #map { flex: 1; height: 100%; width: 100%; z-index: 1; }
+    .popup-card { min-width: 220px; max-width: 270px; }
+    .popup-badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.68rem; font-weight: 700; margin-bottom: 6px; }
+    .popup-title { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin: 0 0 6px 0; }
+    .popup-card p { font-size: 0.78rem; color: #334155; margin: 3px 0; line-height: 1.35; }
+    .popup-coords { margin-top: 7px !important; padding-top: 5px; border-top: 1px dashed #cbd5e1; font-family: Consolas, monospace; font-size: 0.72rem !important; color: #64748b !important; }
+    .app-footer { background-color: #0f172a; color: #cbd5e1; font-size: 0.74rem; padding: 6px 18px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+  </style>
 </head>
 <body>
   <!-- Top Header Banner -->
@@ -71,11 +164,7 @@
         <div class="legend-item">
           <span
             class="legend-symbol"
-            style="
-              background: #6f42c1;
-              border-radius: 3px;
-              transform: rotate(45deg) scale(0.85);
-            "
+            style="background: #6f42c1; border-radius: 3px; transform: rotate(45deg) scale(0.85);"
           ></span>
           <div class="legend-text">
             <strong>MDRRMO Command Center</strong>
@@ -86,13 +175,7 @@
         <div class="legend-item">
           <span
             class="legend-symbol"
-            style="
-              width: 18px;
-              height: 0;
-              border-top: 3px dashed #0d6efd;
-              border-radius: 0;
-              background: transparent;
-            "
+            style="width: 18px; height: 0; border-top: 3px dashed #0d6efd; border-radius: 0; background: transparent; box-shadow: none;"
           ></span>
           <div class="legend-text">
             <strong>Evacuation Route Vector</strong>
@@ -103,11 +186,7 @@
         <div class="legend-item">
           <span
             class="legend-symbol"
-            style="
-              background: rgba(220, 53, 69, 0.12);
-              border: 1.5px dashed #dc3545;
-              border-radius: 50%;
-            "
+            style="background: rgba(220, 53, 69, 0.12); border: 1.5px dashed #dc3545; border-radius: 50%; box-shadow: none;"
           ></span>
           <div class="legend-text">
             <strong>Hazard Impact Radius (1.5 km)</strong>
