@@ -1,232 +1,272 @@
-/* =========================================================
-   BABATNGON, LEYTE - HAZARD & EVACUATION WEBGIS
-   Modules 4–12: Leaflet Initialization, Basemaps, Reference
-   Marker, Fetch GeoJSON, Conditional Styling & Popups
-   ========================================================= */
+/* ==========================================================================
+   Babatngon, Leyte — Interactive Hazard & Evacuation WebGIS
+   Course: Advanced ICT for Geodetic Engineering
+   Modules 4–12: Leaflet Initialization, Basemaps, Reference Point, GeoJSON,
+                 Conditional Styling, Popups, & Nearest Safe Shelter Tool
+   ========================================================================== */
 
-// ---------------------------------------------------------
-// MODULE 4: Initialize Leaflet Map centered on Babatngon
-// ---------------------------------------------------------
-const mapCenter = [11.4185, 124.8430];
-const initialZoom = 13;
-
-const map = L.map("map", {
-  center: mapCenter,
-  zoom: initialZoom,
-  zoomControl: true
+// 1. Initialize Leaflet Map centered on Municipality of Babatngon, Leyte
+const map = L.map('map', {
+  center: [11.4185, 124.8430],
+  zoom: 13
 });
 
-// ---------------------------------------------------------
-// MODULE 5: Raster Tile Layers & Basemap Switcher
-// ---------------------------------------------------------
-const osmStreets = L.tileLayer(
-  "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-  {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }
-);
+// 2. Raster Basemap Tile Layers (Module 5)
+const osmStreets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+});
 
 const esriSatellite = L.tileLayer(
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
   {
     maxZoom: 19,
-    attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community"
+    attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics'
   }
 );
 
-// Add default basemap
+// Add default Street basemap
 osmStreets.addTo(map);
 
-// ---------------------------------------------------------
-// MODULE 6: Plotting Primary Reference Point with Variables
-// ---------------------------------------------------------
-const mdrrmoName = "Babatngon Municipal Hall & MDRRMO Command Center";
+// 3. Primary Reference Point using Coordinate Variables (Module 6)
 const mdrrmoLat = 11.4235;
 const mdrrmoLng = 124.8475;
-const mdrrmoNotes = "24/7 Emergency Operations Center (EOC) & Municipal Dispatch";
+const mdrrmoName = 'Babatngon MDRRMO Command Center';
 
-const commandCenterMarker = L.marker([mdrrmoLat, mdrrmoLng], {
-  title: mdrrmoName
-}).addTo(map);
+// Custom Purple Diamond Marker to match the sidebar Map Legend
+const mdrrmoDiamondIcon = L.divIcon({
+  className: 'mdrrmo-diamond-wrapper',
+  html: `<div style="
+    width: 18px;
+    height: 18px;
+    background: #6f42c1;
+    border: 2.5px solid #ffffff;
+    border-radius: 3px;
+    transform: rotate(45deg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  "></div>`,
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
+  popupAnchor: [0, -12]
+});
 
-commandCenterMarker.bindPopup(`
+const mdrrmoMarker = L.marker([mdrrmoLat, mdrrmoLng], { icon: mdrrmoDiamondIcon }).addTo(map);
+mdrrmoMarker.bindPopup(`
   <div class="popup-card">
-    <span class="popup-badge" style="background-color:#7c3aed;">Command Center</span>
-    <h3>${mdrrmoName}</h3>
-    <p class="popup-meta"><strong>Role:</strong> Primary Municipal Reference Point</p>
-    <p class="popup-meta"><strong>Remarks:</strong> ${mdrrmoNotes}</p>
-    <div class="popup-coords">Lat: ${mdrrmoLat.toFixed(4)}° N | Lng: ${mdrrmoLng.toFixed(4)}° E</div>
+    <span class="popup-badge" style="background:#6f42c1;color:#fff;">COMMAND CENTER</span>
+    <h3 class="popup-title">${mdrrmoName}</h3>
+    <p><strong>Role:</strong> Municipal Hall Primary Reference Point</p>
+    <p><strong>Function:</strong> Emergency Dispatch, Monitoring &amp; Relief Coordination</p>
+    <p class="popup-coords">Lat: ${mdrrmoLat.toFixed(4)}&deg; N | Lng: ${mdrrmoLng.toFixed(4)}&deg; E</p>
   </div>
 `);
 
-// ---------------------------------------------------------
-// MODULE 11: Conditional Styling Logic (Risk & Feature Type)
-// ---------------------------------------------------------
-function getFeatureStyle(feature) {
-  const props = feature.properties || {};
-  const featureType = props.feature_type || "Unknown";
-  const riskLevel = props.risk_level || "Low";
+// 4. Overlay Layer Groups for Category Toggling & Nearest-Shelter Vectors
+const floodLayer = L.layerGroup().addTo(map);
+const landslideLayer = L.layerGroup().addTo(map);
+const evacuationLayer = L.layerGroup().addTo(map);
+const routeAnalysisLayer = L.layerGroup().addTo(map); // Holds dashed route + 1.5km radius
 
-  // Distinct styling for Evacuation Centers
-  if (featureType === "Evacuation Center" || riskLevel === "Safe") {
-    return {
-      radius: 9,
-      fillColor: "#2563eb", // Royal Blue
-      color: "#ffffff",
-      weight: 2.5,
-      opacity: 1,
-      fillOpacity: 0.92
-    };
-  }
+// Layer Switcher Control (Top-Right)
+const baseMaps = {
+  'OpenStreetMap (Streets)': osmStreets,
+  'Esri World Imagery (Satellite)': esriSatellite
+};
 
-  // Conditional color assignment for Flood and Landslide risk levels
-  let fillColor = "#16a34a"; // Default Low Risk (Green)
+const overlayMaps = {
+  'Flood-Prone Zones': floodLayer,
+  'Landslide-Prone Areas': landslideLayer,
+  'Designated Evacuation Centers': evacuationLayer,
+  'Nearest Shelter Route & Radius': routeAnalysisLayer
+};
 
-  switch (riskLevel.toLowerCase()) {
-    case "high":
-      fillColor = "#dc2626"; // Red
-      break;
-    case "moderate":
-      fillColor = "#f59e0b"; // Amber / Orange
-      break;
-    case "low":
-      fillColor = "#16a34a"; // Green
-      break;
+L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
+
+// 5. Conditional Color Helper (Module 11)
+function getRiskColor(riskLevel) {
+  switch ((riskLevel || '').toLowerCase()) {
+    case 'high':
+      return '#dc3545'; // Red
+    case 'moderate':
+      return '#fd7e14'; // Orange
+    case 'low':
+      return '#198754'; // Green
+    case 'safe':
+      return '#0d6efd'; // Blue
     default:
-      fillColor = "#64748b";
-  }
-
-  return {
-    radius: riskLevel.toLowerCase() === "high" ? 10 : 8,
-    fillColor: fillColor,
-    color: "#1e293b",
-    weight: 1.8,
-    opacity: 1,
-    fillOpacity: 0.85
-  };
-}
-
-// Helper for popup badge CSS class
-function getBadgeClass(riskLevel) {
-  switch ((riskLevel || "").toLowerCase()) {
-    case "high":
-      return "badge-high";
-    case "moderate":
-      return "badge-moderate";
-    case "low":
-      return "badge-low";
-    case "safe":
-      return "badge-safe";
-    default:
-      return "badge-low";
+      return '#6c757d';
   }
 }
 
-// ---------------------------------------------------------
-// MODULE 10: Interactive Popups & Safe Data Extraction
-// ---------------------------------------------------------
-function bindFeaturePopup(feature, layer) {
-  const props = feature.properties || {};
-  const coords = (feature.geometry && feature.geometry.coordinates) || [0, 0];
+// Helper: Find nearest Evacuation Center from any hazard LatLng
+function findNearestShelter(hazardLatLng, shelters) {
+  if (!shelters.length) return null;
+  let nearest = null;
+  let minMeters = Infinity;
 
-  // Safe fallbacks prevent "undefined" values in popups
-  const name = props.name || "Unnamed Location";
-  const featureType = props.feature_type || "Unspecified Hazard";
-  const riskLevel = props.risk_level || "Unclassified";
-  const notes = props.capacity_or_notes || "No additional remarks recorded.";
-  const lng = Number(coords[0]).toFixed(4);
-  const lat = Number(coords[1]).toFixed(4);
-  const badgeClass = getBadgeClass(riskLevel);
+  shelters.forEach((shelter) => {
+    const dist = map.distance(hazardLatLng, shelter.latlng);
+    if (dist < minMeters) {
+      minMeters = dist;
+      nearest = { ...shelter, distanceMeters: dist };
+    }
+  });
 
-  const popupHTML = `
-    <div class="popup-card">
-      <span class="popup-badge ${badgeClass}">${riskLevel}</span>
-      <h3>${name}</h3>
-      <p class="popup-meta"><strong>Feature Type:</strong> ${featureType}</p>
-      <p class="popup-meta"><strong>Risk Classification:</strong> ${riskLevel}</p>
-      <p class="popup-meta"><strong>Details / Capacity:</strong> ${notes}</p>
-      <div class="popup-coords">Lat: ${lat}° N | Lng: ${lng}° E</div>
-    </div>
-  `;
-
-  layer.bindPopup(popupHTML);
+  return nearest;
 }
 
-// Create separate overlay groups for layer control toggling
-const floodLayerGroup = L.layerGroup().addTo(map);
-const landslideLayerGroup = L.layerGroup().addTo(map);
-const evacuationLayerGroup = L.layerGroup().addTo(map);
-
-// ---------------------------------------------------------
-// MODULE 9: Dynamically Fetch & Render External GeoJSON
-// ---------------------------------------------------------
-fetch("data/babatngon_hazards.geojson")
+// 6. Fetch and Render External GeoJSON Dataset (Modules 9, 10, 11)
+fetch('data/babatngon_hazards.geojson')
   .then((response) => {
     if (!response.ok) {
-      throw new Error(`HTTP error while loading GeoJSON: ${response.status}`);
+      throw new Error(`HTTP error! Status: ${response.status}`);
     }
     return response.json();
   })
   .then((geojsonData) => {
+    // Summary Counters
     let highCount = 0;
-    let modCount = 0;
+    let moderateCount = 0;
     let lowCount = 0;
-    let safeCount = 0;
+    let shelterCount = 0;
 
+    // Collect all Evacuation Centers first so hazards can compute nearest route
+    const shelters = [];
+    geojsonData.features.forEach((feature) => {
+      const props = feature.properties || {};
+      const coords = feature.geometry && feature.geometry.coordinates;
+      if (!coords || coords.length < 2) return;
+
+      const fType = (props.feature_type || '').toLowerCase();
+      const rLevel = (props.risk_level || '').toLowerCase();
+
+      if (fType === 'evacuation center' || rLevel === 'safe') {
+        shelters.push({
+          name: props.name || 'Evacuation Center',
+          notes: props.capacity_or_notes || 'Designated Safe Shelter',
+          latlng: L.latLng(coords[1], coords[0])
+        });
+      }
+    });
+
+    // Render all GeoJSON features
     L.geoJSON(geojsonData, {
       pointToLayer: function (feature, latlng) {
-        return L.circleMarker(latlng, getFeatureStyle(feature));
-      },
-      onEachFeature: function (feature, layer) {
-        bindFeaturePopup(feature, layer);
-
         const props = feature.properties || {};
-        const type = props.feature_type || "";
-        const risk = (props.risk_level || "").toLowerCase();
+        const color = getRiskColor(props.risk_level);
+        const isSafe = (props.risk_level || '').toLowerCase() === 'safe';
 
-        // Update sidebar counters
-        if (risk === "high") highCount++;
-        else if (risk === "moderate") modCount++;
-        else if (risk === "low") lowCount++;
-        else if (risk === "safe" || type === "Evacuation Center") safeCount++;
+        return L.circleMarker(latlng, {
+          radius: isSafe ? 9 : 8,
+          fillColor: color,
+          color: '#ffffff',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.9
+        });
+      },
 
-        // Route feature to its respective thematic layer group
-        if (type === "Flood") {
-          layer.addTo(floodLayerGroup);
-        } else if (type === "Landslide") {
-          layer.addTo(landslideLayerGroup);
-        } else if (type === "Evacuation Center") {
-          layer.addTo(evacuationLayerGroup);
+      onEachFeature: function (feature, layer) {
+        const props = feature.properties || {};
+        const coords = feature.geometry.coordinates; // [longitude, latitude]
+        const lat = Number(coords[1]);
+        const lng = Number(coords[0]);
+        const latlng = L.latLng(lat, lng);
+
+        const name = props.name || 'Unnamed Feature';
+        const featureType = props.feature_type || 'Unknown';
+        const riskLevel = props.risk_level || 'Unclassified';
+        const notes = props.capacity_or_notes || 'No additional remarks';
+        const color = getRiskColor(riskLevel);
+
+        // Update Sidebar Summary Counters
+        const riskLower = riskLevel.toLowerCase();
+        if (riskLower === 'high') highCount++;
+        else if (riskLower === 'moderate') moderateCount++;
+        else if (riskLower === 'low') lowCount++;
+        else if (riskLower === 'safe') shelterCount++;
+
+        // Build Popup HTML (with Nearest Shelter info for Hazard Zones)
+        let nearestHtml = '';
+        if (riskLower !== 'safe') {
+          const nearest = findNearestShelter(latlng, shelters);
+          if (nearest) {
+            const distKm = (nearest.distanceMeters / 1000).toFixed(2);
+            const walkMins = Math.max(1, Math.round(nearest.distanceMeters / 75)); // ~4.5 km/h walk
+            nearestHtml = `
+              <div style="margin-top:8px;padding:7px 9px;background:#eef5ff;border-left:3px solid #0d6efd;border-radius:4px;font-size:12px;">
+                <strong>Nearest Safe Shelter:</strong> ${nearest.name}<br/>
+                <strong>Straight-Line Distance:</strong> ${distKm} km (~${walkMins} min walk)
+              </div>
+            `;
+          }
+        }
+
+        const popupContent = `
+          <div class="popup-card">
+            <span class="popup-badge" style="background:${color};color:#fff;">${riskLevel.toUpperCase()}</span>
+            <h3 class="popup-title">${name}</h3>
+            <p><strong>Feature Type:</strong> ${featureType}</p>
+            <p><strong>Risk Classification:</strong> ${riskLevel}</p>
+            <p><strong>Details / Capacity:</strong> ${notes}</p>
+            ${nearestHtml}
+            <p class="popup-coords">Lat: ${lat.toFixed(4)}&deg; N | Lng: ${lng.toFixed(4)}&deg; E</p>
+          </div>
+        `;
+
+        layer.bindPopup(popupContent);
+
+        // Draw Dashed Route & 1.5km Impact Radius when a Hazard Zone is clicked
+        layer.on('click', function () {
+          routeAnalysisLayer.clearLayers();
+          if (riskLower !== 'safe') {
+            const nearest = findNearestShelter(latlng, shelters);
+            // 1.5 km Hazard Impact Radius Circle
+            L.circle(latlng, {
+              radius: 1500,
+              color: color,
+              weight: 1.5,
+              dashArray: '4, 6',
+              fillColor: color,
+              fillOpacity: 0.08,
+              interactive: false
+            }).addTo(routeAnalysisLayer);
+
+            // Dashed Evacuation Vector Line to Nearest Safe Shelter
+            if (nearest) {
+              L.polyline([latlng, nearest.latlng], {
+                color: '#0d6efd',
+                weight: 3,
+                dashArray: '8, 8',
+                opacity: 0.9
+              }).addTo(routeAnalysisLayer);
+            }
+          }
+        });
+
+        // Route feature into its corresponding Layer Control group
+        const typeLower = featureType.toLowerCase();
+        if (typeLower === 'flood') {
+          layer.addTo(floodLayer);
+        } else if (typeLower === 'landslide') {
+          layer.addTo(landslideLayer);
         } else {
-          layer.addTo(map);
+          layer.addTo(evacuationLayer);
         }
       }
     });
 
-    // Populate Sidebar Statistics
-    document.getElementById("count-high").textContent = highCount;
-    document.getElementById("count-mod").textContent = modCount;
-    document.getElementById("count-low").textContent = lowCount;
-    document.getElementById("count-safe").textContent = safeCount;
+    // Update Sidebar Summary Cards dynamically
+    const elHigh = document.getElementById('count-high');
+    const elMod = document.getElementById('count-moderate');
+    const elLow = document.getElementById('count-low');
+    const elSafe = document.getElementById('count-safe');
+
+    if (elHigh) elHigh.textContent = highCount;
+    if (elMod) elMod.textContent = moderateCount;
+    if (elLow) elLow.textContent = lowCount;
+    if (elSafe) elSafe.textContent = shelterCount;
   })
   .catch((error) => {
-    console.error("Failed to load Babatngon GeoJSON dataset:", error);
+    console.error('Error loading Babatngon GeoJSON dataset:', error);
   });
-
-// ---------------------------------------------------------
-// LAYER CONTROL (Basemaps + Thematic Overlays)
-// ---------------------------------------------------------
-const baseMaps = {
-  "OpenStreetMap (Streets)": osmStreets,
-  "Esri World Imagery (Satellite)": esriSatellite
-};
-
-const overlayMaps = {
-  "Flood-Prone Zones": floodLayerGroup,
-  "Landslide-Prone Areas": landslideLayerGroup,
-  "Designated Evacuation Centers": evacuationLayerGroup
-};
-
-L.control.layers(baseMaps, overlayMaps, { collapsed: false }).addTo(map);
-L.control.scale({ imperial: false, metric: true }).addTo(map);
