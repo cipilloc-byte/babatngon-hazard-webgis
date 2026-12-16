@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Babatngon, Leyte | Interactive Hazard &amp; Evacuation WebGIS</title>
+
+  <!-- Leaflet 1.9.4 CSS CDN -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Semantic Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Babatngon, Leyte — Hazard &amp; Evacuation WebGIS</h1>
+      <p class="subtitle">Municipal Disaster Risk Reduction &amp; Management (MDRRMO) Spatial Decision Support</p>
+    </div>
+    <div class="header-badge">
+      <span>Advanced ICT for Geodetic Engineering</span>
+    </div>
+  </header>
+
+  <!-- Semantic Main Workspace (Flexbox Layout) -->
+  <main class="workspace">
+    
+    <!-- Semantic Sidebar: Legend, Reference Info & Layer Summary -->
+    <aside class="sidebar">
+      <section class="panel-card">
+        <h2>Map Legend</h2>
+        <p class="panel-desc">Visual classification of hazard zones and safe shelters:</p>
+        <ul class="legend-list">
+          <li>
+            <span class="swatch swatch-high"></span>
+            <div>
+              <strong>High Risk Zone</strong>
+              <small>Severe flood/storm surge or steep landslide hazard</small>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-moderate"></span>
+            <div>
+              <strong>Moderate Risk Zone</strong>
+              <small>Seasonal flooding or moderate slope instability</small>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-low"></span>
+            <div>
+              <strong>Low Risk Zone</strong>
+              <small>Localized ponding or minimal slope hazard</small>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-safe"></span>
+            <div>
+              <strong>Evacuation Center (Safe)</strong>
+              <small>Designated school, gym, or barangay hall</small>
+            </div>
+          </li>
+          <li>
+            <span class="swatch swatch-hq"></span>
+            <div>
+              <strong>MDRRMO Command Center</strong>
+              <small>Municipal Hall Primary Reference Point</small>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="panel-card">
+        <h2>Babatngon Spatial Summary</h2>
+        <div class="stats-grid" id="summary-stats">
+          <div class="stat-box stat-high">
+            <span class="stat-num" id="count-high">0</span>
+            <span class="stat-label">High Risk</span>
+          </div>
+          <div class="stat-box stat-mod">
+            <span class="stat-num" id="count-mod">0</span>
+            <span class="stat-label">Moderate</span>
+          </div>
+          <div class="stat-box stat-low">
+            <span class="stat-num" id="count-low">0</span>
+            <span class="stat-label">Low Risk</span>
+          </div>
+          <div class="stat-box stat-safe">
+            <span class="stat-num" id="count-safe">0</span>
+            <span class="stat-label">Shelters</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-card instructions-card">
+        <h2>How to Use</h2>
+        <ol>
+          <li>Click any circle or pin to inspect risk level, coordinates, and shelter capacity.</li>
+          <li>Use the top-right layer control to switch between Street Map and Satellite Imagery.</li>
+          <li>Toggle individual hazard overlays on or off for focused inspection.</li>
+        </ol>
+      </section>
+    </aside>
+
+    <!-- Dedicated Map Container -->
+    <section class="map-wrapper">
+      <div id="map" aria-label="Interactive Hazard and Evacuation Map of Babatngon, Leyte"></div>
+    </section>
+
+  </main>
+
+  <!-- Semantic Footer -->
+  <footer class="app-footer">
+    <span>Study Area: Municipality of Babatngon, Leyte (11.4235° N, 124.8475° E)</span>
+    <span>CRS: WGS 84 (EPSG:4326) | Data Source: Municipal DRRM Compiled Dataset</span>
+  </footer>
+
+  <!-- Leaflet 1.9.4 JS CDN -->
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Custom Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>

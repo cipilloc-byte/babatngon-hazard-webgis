@@ -1,0 +1,306 @@
+/* =========================================================
+   MODULE 2 & 3: CSS BASICS, BOX MODEL & FLEXBOX LAYOUT
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-dark: #0f172a;
+  --bg-panel: #ffffff;
+  --bg-canvas: #e2e8f0;
+  --border-color: #cbd5e1;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+
+  /* Disaster-Response Color Hierarchy */
+  --risk-high: #dc2626;      /* Red */
+  --risk-moderate: #f59e0b;  /* Amber / Orange */
+  --risk-low: #16a34a;       /* Green */
+  --evac-safe: #2563eb;      /* Royal Blue */
+  --hq-accent: #7c3aed;      /* Purple Reference */
+}
+
+html,
+body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.app-header {
+  background-color: var(--bg-dark);
+  color: #f8fafc;
+  padding: 14px 24px;
+  border-bottom: 3px solid var(--risk-high);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.app-header h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.app-header .subtitle {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.header-badge {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+/* Main Flexbox Workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 12px;
+  gap: 12px;
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 330px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.panel-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.panel-card h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--bg-dark);
+  margin-bottom: 6px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 6px;
+}
+
+.panel-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Legend List */
+.legend-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.legend-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.legend-list strong {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.legend-list small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px #475569;
+}
+
+.swatch-high { background-color: var(--risk-high); }
+.swatch-moderate { background-color: var(--risk-moderate); }
+.swatch-low { background-color: var(--risk-low); }
+.swatch-safe {
+  background-color: var(--evac-safe);
+  border-radius: 4px;
+}
+.swatch-hq {
+  background-color: var(--hq-accent);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* Summary Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.stat-box {
+  padding: 10px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  background-color: #f8fafc;
+}
+
+.stat-num {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-high .stat-num { color: var(--risk-high); }
+.stat-mod .stat-num { color: #d97706; }
+.stat-low .stat-num { color: var(--risk-low); }
+.stat-safe .stat-num { color: var(--evac-safe); }
+
+/* Instructions */
+.instructions-card ol {
+  padding-left: 18px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.instructions-card li + li {
+  margin-top: 4px;
+}
+
+/* Map Wrapper & Dedicated #map Container (Box Model) */
+.map-wrapper {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  background-color: var(--bg-panel);
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  z-index: 1;
+}
+
+/* Custom Leaflet Popup Formatting */
+.popup-card {
+  min-width: 220px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.popup-card h3 {
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+  color: var(--bg-dark);
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.popup-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.badge-high { background-color: var(--risk-high); }
+.badge-moderate { background-color: #d97706; }
+.badge-low { background-color: var(--risk-low); }
+.badge-safe { background-color: var(--evac-safe); }
+
+.popup-meta {
+  margin: 4px 0;
+  color: #334155;
+}
+
+.popup-coords {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  background-color: #f1f5f9;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-top: 6px;
+  color: #0f172a;
+}
+
+/* Footer */
+.app-footer {
+  background-color: var(--bg-dark);
+  color: #94a3b8;
+  font-size: 0.78rem;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Responsive Layout for Mobile / Narrow Viewports */
+@media (max-width: 850px) {
+  .workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .sidebar {
+    width: 100%;
+    order: 2;
+  }
+
+  .map-wrapper {
+    height: 60vh;
+    min-height: 380px;
+    order: 1;
+  }
+}
