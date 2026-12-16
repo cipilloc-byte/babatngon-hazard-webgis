@@ -1,0 +1,32 @@
+id,name,feature_type,risk_level,latitude,longitude,capacity_or_notes
+1,Brgy. Poblacion Districts I–IV Coastal Zone,Flood,High,11.4235,124.8442,"Coastal flooding, drainage overflow, and storm surge along Samar Sea coast"
+2,Brgy. Rizal I Riverine Area,Flood,High,11.4082,124.8554,High riverine overflow and flash flood risk along national highway corridor
+3,Brgy. Rizal II Downstream Channel,Flood,High,11.3985,124.8620,High flood susceptibility near Rizal Bridge and alluvial river channel
+4,Brgy. Victory Lowland Runoff Zone,Flood,High,11.3884,124.8682,Flash flood and upland runoff accumulation; subject to pre-emptive evacuation
+5,Brgy. Lukay Stream & Coastal Plain,Flood,High,11.4180,124.8152,"High stream overflow and runoff flooding mapped in MGB 1:10,000 quadrangle"
+6,Brgy. Taguite Creek & Shore Zone,Flood,Moderate,11.4083,124.8117,Creek overflow and coastal inundation along Carigara Bay shoreline
+7,Brgy. Malibago Roadside & Coast,Flood,Moderate,11.3845,124.8960,Drainage backflow and coastal inundation along San Juanico Strait
+8,Brgy. Villa Magsaysay Alluvial Plain,Flood,Moderate,11.3920,124.8510,Seasonal river overflow along shared alluvial and gravel channel
+9,Brgy. Bacong Lowland Coast,Flood,Moderate,11.4269,124.8289,Coastal surge and heavy rainfall accumulation along northern shoreline
+10,Brgy. Guintigui-an Coastal Strip,Flood,Moderate,11.4125,124.8880,Storm surge and low-lying coastal runoff along San Juanico Strait
+11,Brgy. San Agustin Shorefront,Flood,Moderate,11.3952,124.9020,Low-lying coastal surge and runoff accumulation during typhoons
+12,Brgy. Uban Coastal Lowland,Flood,Low,11.4244,124.8664,Localized coastal ponding and runoff during intense monsoon downpours
+13,Brgy. Victory Upland Slope,Landslide,High,11.3860,124.8650,High rain-induced landslide susceptibility; requires pre-emptive evacuation
+14,Brgy. Lukay Hillslope Corridor,Landslide,High,11.4145,124.8165,Steep upland terrain with high landslide susceptibility per MGB/OCD SitReps
+15,Brgy. Rizal II Mountain Foothill,Landslide,High,11.3955,124.8590,High landslide susceptibility along steep slopes bordering the river valley
+16,Brgy. Taguite Upland Ridge,Flood,High,11.3902213,124.9471316,"Steep coastal-upland slopes mapped under MGB 1:10,000 landslide hazard assessment"
+17,Brgy. Biasong,Flood,High,11.4403705,124.8782622,"High-gradient interior slopes in Babatngon Range; dedicated MGB 1:10,000 map"
+18,Brgy. Magcasuang Mountain Slope,Landslide,High,11.4121162,124.9431851,Steep weathered volcanic/sedimentary slopes in interior mountain range
+19,Brgy. Bagong Silang Highway Roadcut,Landslide,Moderate,11.3652788,124.9422864,Steep roadcut embankments along Bagahupi–Babatngon mountain pass corridor
+20,,,,,,Moderate slope instability during prolonged typhoon or shear-line rainfall
+21,Brgy. Naga-asan Hillside,Landslide,Moderate,11.3782709,124.9083821,Rolling-to-steep interior slopes; monitor soil saturation during heavy rain
+22,Brgy. Pagsulhugon Foothill,Landslide,Moderate,11.3628611,124.9158276,Moderate susceptibility to slope failure along upland drainage lines
+23,Brgy. Planza Gym,Flood,High,11.4027788,124.9792708,Weathered hillside terrain vulnerable to minor rockfall and soil slip
+24,Brgy. San Isidro Rolling Hill,Landslide,Low,11.4106627,124.9253931,Lower-gradient foothill slopes; localized embankment erosion during storms
+25,Brgy. San Ricardo Upland Terrace,Landslide,Low,11.3980715,124.8689492,Moderate-to-gentle upland terrain; low-to-moderate mass-wasting hazard
+26,Brgy. Sangputan Hill Corridor,Landslide,Low,11.4218796,124.9053024,Rolling interior terrain with localized slope runoff during heavy rainfall
+27,Babatngon Municipal Gymnasium,Evacuation Center,Safe,11.4241493,124.8444057,Capacity: 400 persons | Primary municipal evacuation and relief hub in Poblacion
+28,Babatngon Central Elementary School,Evacuation Center,Safe,11.4222726,124.8435808,Capacity: 450 persons | Concrete multi-classroom campus in Poblacion
+29,Babatngon National High School,Evacuation Center,Safe,11.4167512,124.8489961,Capacity: 500 persons | Elevated concrete school buildings outside immediate surge zone
+30,Brgy. Rizal I Multi-Purpose Hall & School,Evacuation Center,Safe,11.4090,124.8548,Capacity: 200 persons | Designated shelter for Rizal I and nearby lowland residents
+31,Brgy. Malibago Covered Court,Evacuation Center,Safe,11.3985213,124.9148236,Capacity: 180 persons | Primary assembly and shelter hub for southeastern coastal barangays
